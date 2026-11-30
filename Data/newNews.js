@@ -1,5 +1,42 @@
 export const newsData = 
 [
+    {
+                id: 10,
+                date: "November 2026",
+                category: "Celebrations",
+                title: "From Our US Office: A Glimpse of the Team! ",
+                thumbnail: "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/nov2026_2.jpeg",
+                thumbnailMbl: "",
+                body: [
+               "Team moments are always worth sharing, and this time, we're bringing you a glimpse of our US team!",
+               "During our COO Shijin’s recent visit to the US, the team came together for lunch, creating an opportunity to connect beyond the usual workday and capture a few moments together. It was a chance to step away from everyday schedules, catch up, share conversations, and enjoy some time as a team. Away from the usual meetings and work discussions, the gathering offered a relaxed setting to reconnect, interact, and make the most of the time spent together. ",
+               "While much of our day-to-day collaboration happens across meetings, screens, and projects, getting together in person adds a different dimension to those connections. Face-to-face interactions offer the opportunity to exchange ideas more naturally, get to know colleagues beyond their roles, and build familiarity that carries into everyday collaboration. Even a simple team lunch can create space for conversations that may not always find a place in a busy workday. ",
+               "As our teams continue to collaborate across locations, it's these connections that bring people closer and make every shared milestone more meaningful. Staying connected goes beyond working towards common goals. It is also about understanding the people we work with, appreciating different perspectives, and building relationships along the way. After all, behind every project and every achievement are the people who make it possible. ",
+               "We've recently refreshed our website with updated team pictures, offering a closer look at the people across our offices. Whether you're a long-standing partner, a new visitor, or simply curious to know more about our team, we invite you to take a moment to meet the people behind the work. ",
+               "Take a look and get to know the team behind the work!"
+                ],
+                images: [
+                    
+                    {
+                        desktop: "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/nov2026_1.jpeg",
+
+                        mobile: "",
+                    },
+                    
+                    {
+                        desktop:
+                            "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/nov2026_2.jpeg",
+                        mobile: "",
+                    },
+                    
+                     
+                  
+                  
+                   
+                   
+                    
+                ],
+            },
      {
                 id: 9,
                 date: "October 2026",
