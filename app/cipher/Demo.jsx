@@ -5,8 +5,15 @@ import { useEffect, useRef, useState } from "react";
 import { pauseLenis, resumeLenis } from "@/components/LenisProvider";
 
 const imageRoot = "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/";
+const videoRoot = imageRoot + "video/";
+const videos = {
+  Storyboard: videoRoot + "Cipher_Storyboard_Video_Ver_0.04.mp4",
+  Email: videoRoot + "Cipher_Email_0.06.mp4",
+  Banner: videoRoot + "Cipher Banner_Video_ver_0.03.mp4",
+  Video: videoRoot + "Cipher_Video.mp4",
+};
 const posters = {
-  Overview: { desktop: "/cipher/overview.webp", mobile: "/cipher/overview-mobile.webp" },
+  Overview: { desktop: "/overview.webp", mobile: "/overview-mobile.webp" },
   Storyboard: { desktop: imageRoot + "Storyboard_V2.png", mobile: imageRoot + "StoryboardMblv2.png" },
   Email: { desktop: imageRoot + "Email_V2.png", mobile: imageRoot + "EmailMblv2.png" },
   Banner: { desktop: imageRoot + "Banner_V2.png", mobile: imageRoot + "bannerMblv2.png" },
@@ -53,7 +60,7 @@ function Player({ name, onDismiss, hero }) {
     </div>
   ) : (
     <video
-      src={`/cipher/${name.toLowerCase()}.mp4`}
+      src={videos[name] ?? `/cipher/${name.toLowerCase()}.mp4`}
       aria-label={`CIPHER ${name} demo`}
       className="block size-full bg-black object-contain"
       autoPlay controls playsInline
