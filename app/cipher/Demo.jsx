@@ -126,14 +126,6 @@ export function CapabilityDemo({ product, children }) {
       ) : (
         <Poster name={product.name} fallback={product.image} onPlay={() => setPlaying(true)} />
       )}
-      <a
-        href={videos[product.name]}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-3 inline-block text-sm text-neutral-300 underline underline-offset-4 hover:text-white"
-      >
-        Open {product.name} video in a new tab
-      </a>
       <div className="pt-5 lg:sr-only">
         {children}
       </div>

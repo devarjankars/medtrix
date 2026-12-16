@@ -94,7 +94,7 @@ const products = [
     image: "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/cipherVideo.png",
     descriptions: [
       "Cipher brings AI into the video development process—from early-stage concept and scripting through storyboarding and production support.",
-      "AI can assist with scripts, visual storyboards, voice, imagery, animation concepts, and other production elements, while medical, creative, and production specialists retain control over scientific accuracy, storytelling, brand alignment, and final execution. AI can assist with scripts, visual storyboards, voice, imagery, animation concepts, and other production elements, while medical, creative, and production specialists retain control over scientific accuracy, storytelling, brand alignment, and final execution.",
+      "AI can assist with scripts, visual storyboards, voice, imagery, animation concepts, and other production elements, while medical, creative, and production specialists retain control over scientific accuracy, storytelling, brand alignment, and final execution. ",
       "This creates opportunities to develop video content faster and explore a broader range of creative approaches without removing expert oversight from the process.",
     ],
   },
