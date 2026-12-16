@@ -30,3 +30,17 @@
     transition: none;
   }
 }
+
+.glass {
+  padding: clamp(5px, 0.85vw, 14px);
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: calc(12px + clamp(5px, 0.85vw, 14px));
+  background: linear-gradient(130deg, #ffffff38, #ffffff0a 45%, #ff303420), #10121a66;
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 1px 0 #ffffff30, 0 12px 36px #0005;
+}
+
+.glass::backdrop {
+  background: rgb(5 6 12 / 62%);
+  backdrop-filter: blur(14px);
+}

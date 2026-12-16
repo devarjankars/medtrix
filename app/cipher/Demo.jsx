@@ -52,18 +52,22 @@ function Poster({ name, fallback, onPlay, hero }) {
   );
 }
 
-function Player({ name, onDismiss, hero }) {
+function Player({ name, src, onDismiss, hero }) {
   const [failed, setFailed] = useState(false);
+
   return failed ? (
-    <div role="alert" className="grid h-full place-content-center gap-4 bg-black p-4 text-center">
-      This demo is currently unavailable.
-      <button className="underline" onClick={onDismiss}>{hero ? "Close" : "Back to thumbnail"}</button>
+    <div role="alert" className="grid h-full place-content-center gap-3 rounded-xl bg-black p-2 text-center text-sm sm:text-base">
+      <p>Couldn’t play the {name} demo.</p>
+      <div className="flex flex-wrap justify-center gap-4">
+        <button type="button" className="underline" onClick={() => setFailed(false)}>Retry</button>
+        <button type="button" className="underline" onClick={onDismiss}>{hero ? "Close" : "Back to thumbnail"}</button>
+      </div>
     </div>
   ) : (
     <video
       src={videos[name] ?? `/cipher/${name.toLowerCase()}.mp4`}
       aria-label={`CIPHER ${name} demo`}
-      className="block size-full bg-black object-contain"
+      className="block size-full rounded-xl bg-black object-contain"
       autoPlay controls playsInline
       onError={() => setFailed(true)}
       onEnded={hero ? undefined : onDismiss}
@@ -98,14 +102,14 @@ export function HeaderDemo() {
       <dialog
         ref={dialog}
         aria-label="CIPHER overview"
-        className="fixed inset-0 m-auto h-[80dvh] w-[80vw] overflow-visible bg-black text-white backdrop:bg-black/90"
+        className={`${styles.glass} fixed inset-0 m-auto h-[80dvh] w-[80vw] overflow-visible text-white`}
         onClose={() => setOpen(false)}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current.close();
         }}
       >
-        <button type="button" aria-label="Close video" className="absolute right-0 bottom-full z-10 grid size-10 cursor-pointer place-items-center rounded-full bg-neutral-800 text-3xl" onClick={() => dialog.current.close()}>×</button>
-        {open && <Player hero name="Overview" onDismiss={() => dialog.current.close()} />}
+        <button type="button" aria-label="Close video" className="absolute right-0 bottom-full z-10 grid size-10 cursor-pointer place-items-center rounded-full border border-white/25 bg-white/15 text-3xl backdrop-blur-md hover:bg-white/25" onClick={() => dialog.current.close()}>×</button>
+        {open && <Player hero src="/cipher/overview.mp4" name="Overview" onDismiss={() => dialog.current.close()} />}
       </dialog>
     </div>
   );
@@ -116,12 +120,20 @@ export function CapabilityDemo({ product, children }) {
   return (
     <div className="relative">
       {playing ? (
-        <div className="aspect-video overflow-hidden rounded-xl">
-          <Player name={product.name} onDismiss={() => setPlaying(false)} />
+        <div className={`${styles.glass} aspect-video overflow-hidden`}>
+          <Player src={capabilityVideos[product.name]} name={product.name} onDismiss={() => setPlaying(false)} />
         </div>
       ) : (
         <Poster name={product.name} fallback={product.image} onPlay={() => setPlaying(true)} />
       )}
+      <a
+        href={capabilityVideos[product.name]}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-3 inline-block text-sm text-neutral-300 underline underline-offset-4 hover:text-white"
+      >
+        Open {product.name} video in a new tab
+      </a>
       <div className="pt-5 lg:sr-only">
         {children}
       </div>
