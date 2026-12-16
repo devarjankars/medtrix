@@ -10,7 +10,7 @@ const videos = {
   Overview: videoRoot + "Cipher Identity Video_ver-0.01.mp4",
   Storyboard: videoRoot + "Cipher_Storyboard_Video_Ver_0.04.mp4",
   Email: videoRoot + "Cipher_Email_0.06.mp4",
-  Banner: videoRoot + "20Banner_Video_ver_0.03.mp4",
+  Banner: videoRoot + "Cipher Banner_Video_ver_0.03.mp4",
   Video: videoRoot + "Cipher_Video.mp4",
 };
 const posters = {
