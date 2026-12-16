@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./Demo.module.css";
 import { useEffect, useRef, useState } from "react";
 import { pauseLenis, resumeLenis } from "@/components/LenisProvider";
 
@@ -22,9 +23,9 @@ function Poster({ name, fallback, onPlay, hero }) {
       aria-label={`Play CIPHER ${name} demo`}
       aria-haspopup={hero ? "dialog" : undefined}
       onClick={onPlay}
-      className={`group relative grid w-full cursor-pointer place-items-center overflow-hidden rounded-xl bg-[#080909] focus-visible:outline-2 focus-visible:outline-white ${hero ? "aspect-video" : "aspect-[1.6] lg:aspect-[2]"}`}
+      className={`${styles.poster} relative grid w-full cursor-pointer place-items-center overflow-hidden rounded-xl bg-[#080909] focus-visible:outline-2 focus-visible:outline-white ${hero ? "aspect-video" : "aspect-[1.6] lg:aspect-[2]"}`}
     >
-      <picture className="absolute inset-0">
+      <picture className={`absolute inset-0 ${hero ? "" : styles.sweep}`}>
         {!useFallback && <source media="(max-width: 1023px)" srcSet={mobile} />}
         <img
           src={useFallback ? fallback : desktop}
@@ -33,7 +34,7 @@ function Poster({ name, fallback, onPlay, hero }) {
           className={`size-full object-cover ${hero ? "object-right" : "lg:object-contain"}`}
         />
       </picture>
-      <span className={`relative grid aspect-square place-items-center rounded-full bg-[#ff3034] shadow-[0_0_24px_#ff303466] transition-transform group-hover:scale-105 ${hero ? "w-1/5" : "w-1/5 lg:w-[11%]"}`}>
+      <span className={`relative grid aspect-square place-items-center rounded-full bg-[#ff3034] ${styles.play} ${hero ? "w-1/5" : "w-1/5 lg:w-[11%]"}`}>
         <svg className="w-1/2" viewBox="0 0 24 24" fill="white" aria-hidden="true">
           <path d="M6 4 Q6 1 9 3 L21 11 Q22 12 21 13 L9 21 Q6 23 6 20 Z" />
         </svg>
