@@ -1,0 +1,32 @@
+.play {
+  box-shadow: 0 0 24px #ff303466;
+  transition: box-shadow 240ms ease-out, transform 240ms ease-out;
+}
+
+.poster:is(:hover, :focus-visible) .play {
+  box-shadow: 0 0 0 6px #ff303426, 0 0 22px #ff3034cc, 0 0 52px #ff303480;
+  transform: scale(1.07);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sweep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, #ff303426 45%, #fff5 50%, #ff635526 53%, transparent 70%);
+    animation: sweepLeft 550ms cubic-bezier(.25, .55, .4, 1) both;
+  }
+}
+
+@keyframes sweepLeft {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster:is(:hover, :focus-visible) .play {
+    transform: none;
+    transition: none;
+  }
+}
