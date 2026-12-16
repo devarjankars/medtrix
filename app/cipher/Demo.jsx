@@ -38,14 +38,7 @@ function Poster({ name, fallback, onPlay, hero }) {
           <path d="M6 4 Q6 1 9 3 L21 11 Q22 12 21 13 L9 21 Q6 23 6 20 Z" />
         </svg>
       </span>
-      {hero && (
-        <span className="absolute bottom-[5%] left-[3%] flex items-center gap-2 rounded-lg bg-neutral-800/85 px-3 py-2 text-xs font-semibold tracking-wider">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <rect x="2" y="6" width="14" height="12" rx="2" /><path d="M16 10l6-4v12l-6-4" />
-          </svg>
-          CIPHER DEMO · 2 MIN
-        </span>
-      )}
+      
     </button>
   );
 }
@@ -92,7 +85,7 @@ export function HeaderDemo() {
 
   return (
     <div className="rounded-2xl border border-white/5 bg-[#11151c] p-2.5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center lg:p-4">
-      <Poster hero name="Overview" fallback="https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/FullSizeBanner.png" onPlay={showDemo} />
+      <Poster hero name="Overview" fallback="https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/cipherDesk_v5.png" onPlay={showDemo} />
       <dialog
         ref={dialog}
         aria-label="CIPHER overview"
