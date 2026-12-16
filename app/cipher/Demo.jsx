@@ -102,13 +102,13 @@ export function HeaderDemo() {
       <dialog
         ref={dialog}
         aria-label="CIPHER overview"
-        className={`${styles.glass} fixed inset-0 m-auto h-[80dvh] w-[80vw] overflow-visible text-white`}
+        className={`${styles.glass} fixed inset-0 m-auto h-[min(80dvh,calc(100dvh_-_120px))] w-[80vw] overflow-visible text-white`}
         onClose={() => setOpen(false)}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current.close();
         }}
       >
-        <button type="button" aria-label="Close video" className="absolute right-0 bottom-full z-10 grid size-10 cursor-pointer place-items-center rounded-full border border-white/25 bg-white/15 text-3xl backdrop-blur-md hover:bg-white/25" onClick={() => dialog.current.close()}>×</button>
+        <button type="button" aria-label="Close video" className="absolute right-0 bottom-full mb-3 z-10 grid size-10 cursor-pointer place-items-center rounded-full border border-white/25 bg-white/15 text-3xl backdrop-blur-md hover:bg-white/25" onClick={() => dialog.current.close()}>×</button>
         {open && <Player hero name="Overview" onDismiss={() => dialog.current.close()} />}
       </dialog>
     </div>
