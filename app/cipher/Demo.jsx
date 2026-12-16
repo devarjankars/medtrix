@@ -30,10 +30,9 @@ function Poster({ name, fallback, onPlay, hero }) {
           src={useFallback ? fallback : desktop}
           alt=""
           onError={() => setUseFallback(true)}
-          className={`size-full object-cover ${hero ? "object-right" : "brightness-[.28]"}`}
+          className={`size-full object-cover ${hero ? "object-right" : "lg:object-contain"}`}
         />
       </picture>
-      {!hero && <span className="absolute inset-0 bg-gradient-to-r from-black/70 via-transparent to-black/20" />}
       <span className={`relative grid aspect-square place-items-center rounded-full bg-[#ff3034] shadow-[0_0_24px_#ff303466] transition-transform group-hover:scale-105 ${hero ? "w-1/5" : "w-1/5 lg:w-[11%]"}`}>
         <svg className="w-1/2" viewBox="0 0 24 24" fill="white" aria-hidden="true">
           <path d="M6 4 Q6 1 9 3 L21 11 Q22 12 21 13 L9 21 Q6 23 6 20 Z" />
@@ -121,7 +120,7 @@ export function CapabilityDemo({ product, children }) {
       ) : (
         <Poster name={product.name} fallback={product.image} onPlay={() => setPlaying(true)} />
       )}
-      <div className={`pt-5 ${playing ? "" : "pointer-events-none lg:absolute lg:top-1/2 lg:left-[4%] lg:w-[38%] lg:-translate-y-1/2 lg:pt-0"}`}>
+      <div className="pt-5 lg:sr-only">
         {children}
       </div>
     </div>
