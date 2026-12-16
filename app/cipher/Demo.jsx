@@ -4,7 +4,15 @@ import styles from "./Demo.module.css";
 import { useEffect, useRef, useState } from "react";
 import { pauseLenis, resumeLenis } from "@/components/LenisProvider";
 
-const imageRoot = "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/";
+const mediaRoot = "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/";
+const imageRoot = mediaRoot + "Image/";
+const capabilityVideos = {
+  Storyboard: "Cipher_Storyboard_Video_Ver_0.04.mp4",
+  Email: "Cipher_Email_0.06.mp4",
+  Banner: "Cipher Banner_Video_ver_0.03.mp4",
+  Video: "Cipher_Video.mp4",
+};
+
 const posters = {
   Overview: { desktop: "/cipher/overview.webp", mobile: "/cipher/overview-mobile.webp" },
   Storyboard: { desktop: imageRoot + "Storyboard_V2.png", mobile: imageRoot + "StoryboardMblv2.png" },
@@ -45,7 +53,12 @@ function Poster({ name, fallback, onPlay, hero }) {
 }
 
 function Player({ name, onDismiss, hero }) {
+  const [folder, setFolder] = useState("video");
   const [failed, setFailed] = useState(false);
+  const src = hero
+    ? "/cipher/overview.mp4"
+    : mediaRoot + folder + "/" + encodeURIComponent(capabilityVideos[name]);
+
   return failed ? (
     <div role="alert" className="grid h-full place-content-center gap-4 bg-black p-4 text-center">
       This demo is currently unavailable.
@@ -53,11 +66,15 @@ function Player({ name, onDismiss, hero }) {
     </div>
   ) : (
     <video
-      src={`/cipher/${name.toLowerCase()}.mp4`}
+      src={src}
       aria-label={`CIPHER ${name} demo`}
       className="block size-full rounded-xl bg-black object-contain"
       autoPlay controls playsInline
-      onError={() => setFailed(true)}
+      onError={() => {
+        // Existing CloudFront videos also use an uppercase folder name.
+        if (!hero && folder === "video") setFolder("Video");
+        else setFailed(true);
+      }}
       onEnded={hero ? undefined : onDismiss}
     />
   );
