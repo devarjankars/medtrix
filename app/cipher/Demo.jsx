@@ -3,9 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { pauseLenis, resumeLenis } from "@/components/LenisProvider";
 
+const imageRoot = "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/";
+const posters = {
+  Overview: { desktop: "/cipher/overview.webp", mobile: "/cipher/overview-mobile.webp" },
+  Storyboard: { desktop: imageRoot + "Storyboard_V2.png", mobile: imageRoot + "StoryboardMblv2.png" },
+  Email: { desktop: imageRoot + "Email_V2.png", mobile: imageRoot + "EmailMblv2.png" },
+  Banner: { desktop: imageRoot + "Banner_V2.png", mobile: imageRoot + "bannerMblv2.png" },
+  Video: { desktop: imageRoot + "Video_V2.png", mobile: imageRoot + "videoMblv2.png" },
+};
+
 function Poster({ name, fallback, onPlay, hero }) {
   const [useFallback, setUseFallback] = useState(false);
-  const base = "/cipher/" + name.toLowerCase();
+  const { desktop, mobile } = posters[name];
 
   return (
     <button
@@ -16,9 +25,9 @@ function Poster({ name, fallback, onPlay, hero }) {
       className={`group relative grid w-full cursor-pointer place-items-center overflow-hidden rounded-xl bg-[#080909] focus-visible:outline-2 focus-visible:outline-white ${hero ? "aspect-video" : "aspect-[1.6] lg:aspect-[2]"}`}
     >
       <picture className="absolute inset-0">
-        {!useFallback && <source media="(max-width: 1023px)" srcSet={base + "-mobile.webp"} />}
+        {!useFallback && <source media="(max-width: 1023px)" srcSet={mobile} />}
         <img
-          src={useFallback ? fallback : base + ".webp"}
+          src={useFallback ? fallback : desktop}
           alt=""
           onError={() => setUseFallback(true)}
           className={`size-full object-cover ${hero ? "object-right" : "brightness-[.28]"}`}
