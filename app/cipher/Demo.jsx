@@ -2,7 +2,7 @@
 
 import styles from "./Demo.module.css";
 import { useEffect, useRef, useState } from "react";
-import { pauseLenis, resumeLenis } from "@/components/LenisProvider";
+import { lenisInstance, pauseLenis, resumeLenis } from "@/components/LenisProvider";
 
 const imageRoot = "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/";
 const videoRoot = imageRoot + "video/";
@@ -102,14 +102,26 @@ export function HeaderDemo() {
       <dialog
         ref={dialog}
         aria-label="CIPHER overview"
-        className={`${styles.glass} fixed inset-0 m-auto h-[80dvh] w-[80vw] overflow-visible text-white`}
+        className={`${styles.glass} ${styles.modal} fixed inset-0 m-auto text-white`}
         onClose={() => setOpen(false)}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current.close();
         }}
       >
-        <button type="button" aria-label="Close video" className="absolute right-0 bottom-full z-10 grid size-10 cursor-pointer place-items-center rounded-full border border-white/25 bg-white/15 text-3xl backdrop-blur-md hover:bg-white/25" onClick={() => dialog.current.close()}>×</button>
-        {open && <Player hero name="Overview" onDismiss={() => dialog.current.close()} />}
+        <div className="flex h-12 items-center justify-between px-1">
+          <span className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em]">
+            <span className="size-2 rounded-full bg-[#ff4145] shadow-[0_0_12px_#ff3034]" />
+            CIPHER OVERVIEW
+          </span>
+          <button type="button" aria-label="Close video" className="grid size-10 cursor-pointer place-items-center rounded-full border border-white/25 bg-white/10 transition-colors hover:bg-white/25" onClick={() => dialog.current.close()}>
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+        <div className="aspect-video">
+          {open && <Player hero name="Overview" onDismiss={() => dialog.current.close()} />}
+        </div>
       </dialog>
     </div>
   );
@@ -117,10 +129,22 @@ export function HeaderDemo() {
 
 export function CapabilityDemo({ product, children }) {
   const [playing, setPlaying] = useState(false);
+  const frame = useRef(null);
+
+  useEffect(() => {
+    if (!playing) return;
+    const player = frame.current;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Center below the fixed navigation after the poster changes size.
+    const top = (window.innerHeight + 80 - player.offsetHeight) / 2;
+    lenisInstance?.resize();
+    window.scrollBy({ top: player.getBoundingClientRect().top - top, behavior: reduced ? "instant" : "smooth" });
+  }, [playing]);
+
   return (
     <div className="relative">
       {playing ? (
-        <div className={`${styles.glass} aspect-video overflow-hidden`}>
+        <div ref={frame} className={`${styles.glass} ${styles.inlinePlayer}`}>
           <Player src={videos[product.name]} name={product.name} onDismiss={() => setPlaying(false)} />
         </div>
       ) : (
