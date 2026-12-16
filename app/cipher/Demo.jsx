@@ -55,7 +55,7 @@ function Player({ name, onDismiss, hero }) {
     <video
       src={`/cipher/${name.toLowerCase()}.mp4`}
       aria-label={`CIPHER ${name} demo`}
-      className="block size-full bg-black object-contain"
+      className="block size-full rounded-xl bg-black object-contain"
       autoPlay controls playsInline
       onError={() => setFailed(true)}
       onEnded={hero ? undefined : onDismiss}
@@ -90,13 +90,13 @@ export function HeaderDemo() {
       <dialog
         ref={dialog}
         aria-label="CIPHER overview"
-        className="fixed inset-0 m-auto h-[80dvh] w-[80vw] overflow-visible bg-black text-white backdrop:bg-black/90"
+        className={`${styles.glass} fixed inset-0 m-auto h-[80dvh] w-[80vw] overflow-visible text-white`}
         onClose={() => setOpen(false)}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current.close();
         }}
       >
-        <button type="button" aria-label="Close video" className="absolute right-0 bottom-full z-10 grid size-10 cursor-pointer place-items-center rounded-full bg-neutral-800 text-3xl" onClick={() => dialog.current.close()}>×</button>
+        <button type="button" aria-label="Close video" className="absolute right-0 bottom-full z-10 grid size-10 cursor-pointer place-items-center rounded-full border border-white/25 bg-white/15 text-3xl backdrop-blur-md hover:bg-white/25" onClick={() => dialog.current.close()}>×</button>
         {open && <Player hero name="Overview" onDismiss={() => dialog.current.close()} />}
       </dialog>
     </div>
@@ -108,7 +108,7 @@ export function CapabilityDemo({ product, children }) {
   return (
     <div className="relative">
       {playing ? (
-        <div className="aspect-video overflow-hidden rounded-xl">
+        <div className={`${styles.glass} aspect-video overflow-hidden`}>
           <Player name={product.name} onDismiss={() => setPlaying(false)} />
         </div>
       ) : (
