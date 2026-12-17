@@ -54,6 +54,13 @@ function Poster({ name, fallback, onPlay, hero }) {
 
 function Player({ name, src, onDismiss, hero }) {
   const [failed, setFailed] = useState(false);
+  const video = useRef(null);
+
+  useEffect(() => {
+    if (failed || !video.current) return;
+    video.current.muted = true;
+    video.current.play().catch(() => {});
+  }, [failed, name, src]);
 
   return failed ? (
     <div role="alert" className="grid h-full place-content-center gap-3 rounded-xl bg-black p-2 text-center text-sm sm:text-base">
@@ -65,10 +72,11 @@ function Player({ name, src, onDismiss, hero }) {
     </div>
   ) : (
     <video
+      ref={video}
       src={src ?? videos[name] ?? `/cipher/${name.toLowerCase()}.mp4`}
       aria-label={`CIPHER ${name} demo`}
       className="block size-full rounded-xl bg-black object-contain"
-      autoPlay controls playsInline
+      autoPlay controls playsInline muted
       onError={() => setFailed(true)}
       onEnded={hero ? undefined : onDismiss}
     />
