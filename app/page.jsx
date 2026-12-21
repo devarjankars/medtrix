@@ -3,6 +3,13 @@ import Landing from "@/components/Landing";
 import Animation from "@/components/Animation";
 import OneTeam from "@/components/OneTeam";
 import Image from "next/image";
+import JsonLd from "@/components/geo/JsonLd";
+import {
+  generateOrganizationSchema
+} from "@/lib/geo/organization";
+import {
+  generateWebsiteSchema
+} from "@/lib/geo/website";
 
 
 import { motion } from "framer-motion";
@@ -12,10 +19,14 @@ const mobile_map = "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtr
 const pointerMap= "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/pointerMap.png"
 
 export default function Home() {
-
+  const organizationSchema = generateOrganizationSchema();
+  const websiteSchema = generateWebsiteSchema();
 
   return (
     <div className="w-[100%]  mx-auto">
+      {/* GEO Structured Data */}
+    <JsonLd data={organizationSchema} />
+    <JsonLd data={websiteSchema} />
      <div className="relative bg-black"> <Landing /></div>
       <Animation />
       <div className="mx-auto w-[90%] md:w-[80%]">

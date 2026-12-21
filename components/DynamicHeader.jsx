@@ -27,7 +27,11 @@ const fadeScale = {
 
 // ── word-by-word title split ─────────────────────────────────────────────────
 // title can be a string OR an array of strings (each item = one desktop line)
-function AnimatedTitle({ text, className = "text-4xl lg:text-5xl" }) {
+function AnimatedTitle({
+  text,
+  className = "text-4xl lg:text-5xl"
+}) {
+
   if (isValidElement(text)) {
     return (
       <motion.h1 className={className}>
@@ -36,70 +40,70 @@ function AnimatedTitle({ text, className = "text-4xl lg:text-5xl" }) {
     );
   }
 
-  // normalise to array of lines
-  const lines = Array.isArray(text) ? text : [text];
-
-  // flat word list for mobile (single continuous flow)
-  const allWords = lines.join(" ").split(" ");
+  const lines = (Array.isArray(text) ? text : [text])
+    .map(line => String(line ?? "").trim())
+    .filter(Boolean);
 
   return (
     <motion.h1
       className={className}
       variants={{
         hidden: {},
-        visible: { transition: { staggerChildren: 0.07, delayChildren: 0 } },
+        visible: {
+          transition: {
+            staggerChildren: 0.07,
+            delayChildren: 0,
+          },
+        },
       }}
     >
-      {/* ── DESKTOP: render line by line with block breaks ── */}
-      <span className="hidden lg:block">
-        {lines.map((line, li) => (
-          <span key={li} className="block">
-            {line.split(" ").map((word, wi) => (
+      {lines.map((line, li) => {
+
+        const words = line.split(/\s+/);
+
+        return (
+          <span
+            key={li}
+            className="contents lg:block"
+          >
+            {words.map((word, wi) => (
               <motion.span
                 key={`${li}-${wi}`}
                 className="inline-block mr-[0.25em]"
                 variants={{
-                  hidden: { opacity: 0, y: 32, rotateX: -20 },
+                  hidden: {
+                    opacity: 0,
+                    y: 32,
+                    rotateX: -20,
+                  },
                   visible: {
                     opacity: 1,
                     y: 0,
                     rotateX: 0,
-                    transition: { duration: 0.6, ease },
+                    transition: {
+                      duration: 0.6,
+                      ease,
+                    },
                   },
                 }}
-                style={{ transformOrigin: "bottom center" }}
+                style={{
+                  transformOrigin: "bottom center",
+                }}
               >
                 {word}
+                {wi < words.length - 1 ||
+                li < lines.length - 1
+                  ? " "
+                  : ""}
               </motion.span>
             ))}
           </span>
-        ))}
-      </span>
-
-      {/* ── MOBILE: all words flow naturally, no forced breaks ── */}
-      <span className="block lg:hidden">
-        {allWords.map((word, i) => (
-          <motion.span
-            key={i}
-            className="inline-block mr-[0.25em]"
-            variants={{
-              hidden: { opacity: 0, y: 32, rotateX: -20 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                rotateX: 0,
-                transition: { duration: 0.6, ease },
-              },
-            }}
-            style={{ transformOrigin: "bottom center" }}
-          >
-            {word}
-          </motion.span>
-        ))}
-      </span>
+        );
+      })}
     </motion.h1>
   );
 }
+
 
 export default function DynamicHeader({
   tagText,
@@ -239,7 +243,9 @@ export default function DynamicHeader({
                   className="  rounded-2xl p-6 cursor-default  bg-gradient-to-b from-[rgba(137,124,124,0.26)] to-[rgba(35,32,32,0.45)]  border border-[#222222] "
                 >
                   <div className="w-6 h-0.5 bg-red-500 mb-2" />
-                  <h3 className=" opacity-[40%] text-[#fff] text-[22px] leading-[30px] ">{card.value}</h3>
+                  <p className=" opacity-[40%] text-[#fff] text-[22px] leading-[30px] ">
+                    {card.value}
+                  </p>
                   <p className=" text-[#fff]  font-semibold text-[20px] leading-[30px]">{card.label}</p>
                 </motion.div>
               ))}

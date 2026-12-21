@@ -35,15 +35,47 @@ const rowVariants = {
   }),
 };
 
-export default function BlogRow({ blog, onClick, index }) {
+export default function BlogRow({
+  blog,
+  onClick,
+  index,
+  href,
+  isActive = true
+}) {
+
+  const Row = href ? motion.a : motion.article;
+
+  function handleClick(event) {
+
+    if (!onClick) return;
+
+    if (href) {
+
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      ) return;
+
+      event.preventDefault();
+    }
+
+    onClick(blog);
+  }
+
   return (
-    <motion.article
-      onClick={() => onClick(blog)}
-      className="group relative cursor-pointer"
+
+    <Row
+      href={href}
+      onClick={handleClick}
+      className="group relative block cursor-pointer"
       custom={index}
       variants={rowVariants}
       initial="hidden"
-      animate="visible"
+animate={isActive ? "visible" : "hidden"}
     >
       {/* Hover background */}
       <motion.div
@@ -143,6 +175,6 @@ export default function BlogRow({ blog, onClick, index }) {
         </div>
 
       </div>
-    </motion.article>
+    </Row>
   );
 }

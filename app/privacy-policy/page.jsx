@@ -1,5 +1,13 @@
 export const metadata = {
   title: "Privacy Policy | MedTrix Healthcare",
+
+  description:
+    "Learn how MedTrix Healthcare collects, uses and protects personal information and website data.",
+
+  alternates: {
+    canonical:
+      "https://www.medtrixhealthcare.com/privacy-policy/"
+  }
 };
 
 function Section({ title, children, id }) {

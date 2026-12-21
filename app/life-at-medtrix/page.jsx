@@ -10,6 +10,11 @@ import JobCard from "@/components/JobCard";
 import JobDetailsCard from "@/components/JobDetailsCard";
 import { newsData } from "@/Data/newNews";
 import { jobsData } from "@/Data/jobs";
+import JsonLd from "@/components/geo/JsonLd";
+import { GEO_CONFIG } from "@/lib/geo/config";
+import {
+  generateWebPageSchema
+} from "@/lib/geo/webPageSchema";
 
 const ease = [0.22, 1, 0.36, 1];
 const newsScrollKey = "lam-news-scroll";
@@ -23,7 +28,8 @@ function CardGrid({ newsData, onOpen }) {
     <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
       {newsData.map((item, i) => (
         <motion.div
-          key={item.id}
+  key={item.id}
+  data-life-news={item.id}
           initial={{ opacity: 0, y: 50 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease, delay: i * 0.1 }}
@@ -43,7 +49,8 @@ function JobCardsGrid({ jobsData, openJob }) {
     <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ">
       {jobsData.map((job, i) => (
         <motion.div
-          key={job.id}
+  key={job.id}
+  data-life-job={job.id}
           initial={{ opacity: 0, y: 50 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease, delay: i * 0.08 }}
@@ -56,33 +63,80 @@ function JobCardsGrid({ jobsData, openJob }) {
   );
 }
 
-function LifeAtMedtrixInner() {
-  const router = useRouter();
+function LifeQueryReader({ onQueryChange }) {
+
   const searchParams = useSearchParams();
 
-  const newsId = searchParams.get("news");
-  const jobId  = searchParams.get("job");
+  useEffect(() => {
+
+    onQueryChange({
+
+      news: searchParams.get("news"),
+
+      job: searchParams.get("job")
+
+    });
+
+  }, [searchParams, onQueryChange]);
+
+  return null;
+}
+
+function LifeAtMedtrixInner({ query }) {
+
+  const router = useRouter();
+
+  const newsId = query?.news;
+
+  const jobId = query?.job;
 
   const selectedNews = newsId ? newsData.find((n) => String(n.id) === newsId) ?? null : null;
   const selectedJob  = jobId  ? jobsData.find((j) => String(j.id) === jobId)  ?? null : null;
 
   // Restore scroll when returning to list
   useEffect(() => {
-    if (!selectedNews && !selectedJob) {
-      const saved = sessionStorage.getItem(newsScrollKey) || sessionStorage.getItem(jobScrollKey);
-      if (saved) {
-        const y = parseInt(saved, 10);
-        requestAnimationFrame(() => {
-          import("@/components/LenisProvider").then(({ lenisInstance }) => {
-            if (lenisInstance) lenisInstance.scrollTo(y, { immediate: true });
-            else window.scrollTo(0, y);
+
+  if (!query) return;
+
+  if (!selectedNews && !selectedJob) {
+
+    const saved =
+      sessionStorage.getItem(newsScrollKey) ||
+      sessionStorage.getItem(jobScrollKey);
+
+    if (saved) {
+
+      const y = parseInt(saved, 10);
+
+      requestAnimationFrame(() => {
+
+        import("@/components/LenisProvider")
+          .then(({ lenisInstance }) => {
+
+            if (lenisInstance) {
+
+              lenisInstance.scrollTo(y, {
+                immediate: true
+              });
+
+            } else {
+
+              window.scrollTo(0, y);
+
+            }
+
           });
-        });
-        sessionStorage.removeItem(newsScrollKey);
-        sessionStorage.removeItem(jobScrollKey);
-      }
+
+      });
+
+      sessionStorage.removeItem(newsScrollKey);
+
+      sessionStorage.removeItem(jobScrollKey);
+
     }
-  }, [selectedNews, selectedJob]);
+  }
+
+}, [selectedNews, selectedJob, query]);
 
   // Scroll to top when opening detail
   useEffect(() => {
@@ -113,15 +167,19 @@ function LifeAtMedtrixInner() {
   }
 
   if (selectedNews) {
-    return (
-      <main className="min-h-screen bg-[#0a0a0a]">
-        <section className="w-[90%] md:w-[80%] mx-auto py-3 md:py-20">
-          <NewsDetailsNew news={selectedNews} onBack={goBack} />
-        </section>
-      </main>
-    );
-  }
+  return (
+    <main className="min-h-screen bg-[#0a0a0a]">
+      <section className="w-[90%] md:w-[80%] mx-auto py-3 md:py-20">
 
+        <NewsDetailsNew
+          news={selectedNews}
+          onBack={goBack}
+        />
+
+      </section>
+    </main>
+  );
+}
   if (selectedJob) {
     return (
       <main className="min-h-screen bg-[#0a0a0a]">
@@ -132,11 +190,25 @@ function LifeAtMedtrixInner() {
     );
   }
 
-  return (
-    <main className="min-h-screen bg-[#0a0a0a]">
-      <section className="w-[90%] md:w-[80%] mx-auto py-3 md:py-20">
+ return (
+  <main className="min-h-screen bg-[#0a0a0a]">
+    <section className="w-[90%] md:w-[80%] mx-auto py-3 md:py-20">
 
-        {/* ── Badge ── */}
+      <JsonLd
+        data={generateWebPageSchema({
+          type: "WebPage",
+          name: "Life at MedTrix",
+          path: "/life-at-medtrix/",
+          description:
+            "Discover our culture, meet our people, and explore opportunities to grow with MedTrix.",
+          mainEntity: {
+            "@type": "Organization",
+            "@id": GEO_CONFIG.organizationId
+          }
+        })}
+      />
+
+      {/* ── Badge ── */}
         <div
           className="relative inline-block rounded-full max-w-fit p-[1px] mb-10"
           style={{
@@ -208,9 +280,24 @@ function LifeAtMedtrixInner() {
 }
 
 export default function LifeAtMedtrixPage() {
+
+  const [query, setQuery] = useState(null);
+
   return (
-    <Suspense>
-      <LifeAtMedtrixInner />
-    </Suspense>
+
+    <>
+
+      <Suspense fallback={null}>
+
+        <LifeQueryReader
+          onQueryChange={setQuery}
+        />
+
+      </Suspense>
+
+      <LifeAtMedtrixInner query={query} />
+
+    </>
+
   );
 }

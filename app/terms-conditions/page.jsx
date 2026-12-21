@@ -1,6 +1,13 @@
 export const metadata = {
   title: "Terms & Conditions | Medtrix Healthcare",
-  description: "Terms and conditions for use of Medtrix Healthcare website.",
+
+  description:
+    "Terms and conditions for use of Medtrix Healthcare website.",
+
+  alternates: {
+    canonical:
+      "https://www.medtrixhealthcare.com/terms-conditions/"
+  }
 };
 
 export default function TermsConditions() {

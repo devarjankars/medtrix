@@ -8,13 +8,15 @@ import ProjectDetail from "@/components/ProjectDetail";
 import { projects } from "@/Data/project";
 import { useState, useEffect, useRef } from "react";
 import { lenisInstance } from "@/components/LenisProvider";
+import JsonLd from "@/components/geo/JsonLd";
+import {
+  generateCollectionSchema
+} from "@/lib/geo/collectionSchema";
+import {
+  filters,
+  ourWork
+} from "@/Data/geo/ourWork";
 
-const filters = [
-  "COMMERCIAL SOLUTIONS",
-  "MEDICAL AFFAIRS",
-  "DIGITAL INNOVATION",
-  "STRATEGY AND CONSULTING",
-];
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -38,10 +40,24 @@ const filterBtn = {
   visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.45, ease } },
 };
 
-function WorkPageInner() {
-  const router = useRouter();
+function ProjectQueryReader({ onProjectChange }) {
+
   const searchParams = useSearchParams();
-  const projectId = searchParams.get("project");
+
+  useEffect(() => {
+
+    onProjectChange(
+      searchParams.get("project")
+    );
+
+  }, [searchParams, onProjectChange]);
+
+  return null;
+}
+
+function WorkPageInner({ projectId }) {
+
+  const router = useRouter();
 
   const [active, setActive] = useState("COMMERCIAL SOLUTIONS");
 
@@ -74,19 +90,35 @@ function WorkPageInner() {
   const scrollKey = "ourwork-scroll";
 
   // When returning to list, restore saved scroll position
-  useEffect(() => {
-    if (!selectedProject) {
-      const saved = sessionStorage.getItem(scrollKey);
-      if (saved) {
-        const y = parseInt(saved, 10);
-        requestAnimationFrame(() => {
-          if (lenisInstance) lenisInstance.scrollTo(y, { immediate: true });
-          else window.scrollTo(0, y);
-        });
-        sessionStorage.removeItem(scrollKey);
-      }
+ useEffect(() => {
+
+  if (projectId === undefined) return;
+
+  if (!selectedProject) {
+
+    const saved = sessionStorage.getItem(scrollKey);
+
+    if (saved) {
+
+      const y = parseInt(saved, 10);
+
+      requestAnimationFrame(() => {
+
+        if (lenisInstance) {
+          lenisInstance.scrollTo(y, {
+            immediate: true
+          });
+        } else {
+          window.scrollTo(0, y);
+        }
+
+      });
+
+      sessionStorage.removeItem(scrollKey);
     }
-  }, [selectedProject]);
+  }
+
+}, [selectedProject, projectId]);
 
   // Scroll to top when opening a project
   useEffect(() => {
@@ -118,13 +150,9 @@ function WorkPageInner() {
     );
   }
 
-  // ── List view ──────────────────────────────────────────────────────────────
-  const filtered = projects.filter(
-    (p) => p.category.toUpperCase() === active
-  );
-
   return (
     <section className="w-[90%] md:w-[80%] mx-auto py-4 lg:py-20">
+      <JsonLd data={generateCollectionSchema(ourWork)} />
 
       {/* PAGE HEADING */}
       <div
@@ -229,35 +257,74 @@ function WorkPageInner() {
       </motion.div>
       </div>
       {/* PROJECT CARDS */}
-      <AnimatePresence mode="wait">
-        <motion.div key={active}>
-          {filtered.map((project, i) => (
-            <motion.div
-              key={project.id}
-              custom={i}
-              variants={cardVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-            >
-              <WorkCard
-                project={project}
-                onExplore={() => openProject(project)}
-              />
-            </motion.div>
-          ))}
-        </motion.div>
-      </AnimatePresence>
+
+      {filters.map(filter => {
+
+        const isActive = active === filter;
+
+        const categoryProjects = projects.filter(
+          project =>
+            project.category.toUpperCase() === filter
+        );
+
+        return (
+
+          <div
+            key={filter}
+            data-work-category={filter}
+            hidden={!isActive}
+          >
+
+            {categoryProjects.map((project, i) => (
+
+              <motion.div
+                key={project.id}
+                data-work-project={project.id}
+                custom={i}
+                variants={cardVariants}
+                initial="hidden"
+                animate={isActive ? "visible" : "hidden"}
+              >
+
+                <WorkCard
+                  project={project}
+                  isActive={isActive}
+                  onExplore={() => openProject(project)}
+                />
+
+              </motion.div>
+
+            ))}
+
+          </div>
+
+        );
+
+      })}
 
     </section>
   );
 }
 
 export default function WorkPage() {
+
+  const [projectId, setProjectId] = useState(undefined);
+
   return (
-    <Suspense>
-      <WorkPageInner />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+
+        <ProjectQueryReader
+          onProjectChange={setProjectId}
+        />
+
+      </Suspense>
+
+      <WorkPageInner
+        projectId={projectId}
+      />
+
+    </>
   );
 }
 
