@@ -289,6 +289,7 @@ function WorkPageInner({ projectId }) {
                 <WorkCard
                   project={project}
                   isActive={isActive}
+                  href={`/our-work/?project=${encodeURIComponent(project.id)}`}
                   onExplore={() => openProject(project)}
                 />
 

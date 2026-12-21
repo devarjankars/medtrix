@@ -335,12 +335,14 @@ function DigitalInnovationInner({ projectId }) {
 
               {digitalProjects.map((project) => (
 
-                <motion.div
+                <motion.a
                   key={project.id}
+
+                  href={`/services/digital-innovation/?project=${encodeURIComponent(project.id)}`}
 
                   variants={cardItem}
 
-                  className="bg-[#141414] border border-[#2C2C2C] rounded-2xl overflow-hidden transition-colors duration-300 cursor-pointer"
+                  className="block bg-[#141414] border border-[#2C2C2C] rounded-2xl overflow-hidden transition-colors duration-300 cursor-pointer"
 
                   transition={{
                     type: "spring",
@@ -348,7 +350,24 @@ function DigitalInnovationInner({ projectId }) {
                     damping: 24
                   }}
 
-                  onClick={() => openProject(project)}
+                  onClick={(event) => {
+
+                    if (
+                      event.defaultPrevented ||
+                      event.button !== 0 ||
+                      event.ctrlKey ||
+                      event.metaKey ||
+                      event.shiftKey ||
+                      event.altKey
+                    ) {
+                      return;
+                    }
+
+                    event.preventDefault();
+
+                    openProject(project);
+
+                  }}
                 >
 
                   {/* Project image */}
@@ -375,7 +394,7 @@ function DigitalInnovationInner({ projectId }) {
 
                   </div>
 
-                </motion.div>
+                </motion.a>
 
               ))}
 

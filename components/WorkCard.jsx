@@ -5,8 +5,36 @@ import { motion } from "framer-motion";
 export default function WorkCard({
   project,
   onExplore,
+  href,
   isActive = true
 }) {
+
+  const ExploreElement = href ? motion.a : motion.button;
+
+  function handleExplore(event) {
+
+    if (!href) {
+      onExplore?.();
+      return;
+    }
+
+    if (
+      !onExplore ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    onExplore();
+
+  }
+
   return (
     <motion.div
       className="grid lg:grid-cols-2 gap-8 mb-20 items-center"
@@ -84,8 +112,11 @@ export default function WorkCard({
           ))}
         </div>
 
-        <motion.button
-          onClick={onExplore}
+        <ExploreElement
+          href={href}
+          type={href ? undefined : "button"}
+          onClick={handleExplore}
+          aria-label={`Explore ${project.title}`}
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.97 }}
           transition={{ type: "spring", stiffness: 380, damping: 22 }}
@@ -119,7 +150,7 @@ export default function WorkCard({
           >
             →
           </motion.span>
-        </motion.button>
+        </ExploreElement>
       </div>
 
     </motion.div>

@@ -205,6 +205,7 @@ function PageInner({ projectId }) {
 
               <WorkCard
                 project={project}
+                href={`/our-work/digital-innovation/?project=${encodeURIComponent(project.id)}`}
                 onExplore={() => openProject(project)}
               />
 

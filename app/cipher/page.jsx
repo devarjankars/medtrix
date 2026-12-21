@@ -167,7 +167,6 @@ const steps = [
 
 export default function CipherPage() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeProduct = products[activeIndex];
 
   return (
     <main className="relative overflow-hidden bg-black text-white">
@@ -186,7 +185,10 @@ export default function CipherPage() {
             <p className="leading-relaxed text-neutral-400">The content for pharma owes responsibility and commitment to patients. It must be scientifically validated, visually captivating, delivered in innovative formats, and now has to be produced faster and at lower cost than ever. This complex undertaking requires coordination across multiple teams, with numerous handoffs and rounds of review.</p>
             <div className="flex flex-col gap-3">
               <p className="text-base font-bold leading-snug text-white lg:text-lg">
-                <span className="text-[#ff3034]">CIPHER</span> is an integrated multicomponent solution.
+                <span className="text-[#ff3034]">CIPHER</span> by MedTrix is an
+                AI-enabled pharmaceutical content creation platform with five integrated
+                modules for medical storyboarding, email development, banner production,
+                video creation and MLR review.
               </p>
               <p className="text-[16px] leading-[130%] text-[#d1d5db] lg:text-[19px]">
                 Cipher builds on our years of expertise in pharma communications and reflects a pharma-specific application of AI expertise — and is already being used to deliver a variety of content in pilot and live client projects.
@@ -206,11 +208,11 @@ export default function CipherPage() {
         
       <div className="relative z-10 mx-auto w-[90%] py-5 md:w-[80%]">
         {/* Section heading */}
-        <div className="mb-8  inline-flex rounded-full bg-[#292929] px-5 py-4">
-          <span className="text-xs font-semibold tracking-[0.25em] sm:text-sm">
-            CIPHER
-          </span>
-        </div>
+          <div className="mb-8 inline-flex rounded-full bg-[#292929] px-5 py-4">
+            <h2 className="text-xs font-semibold tracking-[0.25em] sm:text-sm">
+              CIPHER
+            </h2>
+          </div>
 
         {/* Image and description */}
         <div className="mb-11 grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:gap-16">
@@ -259,11 +261,11 @@ Validated prompts convert a concept to structured copy from a pre-approved knowl
 
       <div className="relative mx-auto w-[90%] py-5 md:w-[80%]">
         {/* Section label */}
-        <div className="mb-6">
-          <span className="inline-flex rounded-full bg-[#292929] px-6 py-4 text-xs font-semibold tracking-[0.22em] text-white sm:text-sm">
-            MEASURABLE BUSINESS IMPACT
-          </span>
-        </div>
+          <div className="mb-6">
+            <h2 className="inline-flex rounded-full bg-[#292929] px-6 py-4 text-xs font-semibold tracking-[0.22em] text-white sm:text-sm">
+              MEASURABLE BUSINESS IMPACT
+            </h2>
+          </div>
 
         {/* Introduction */}
         <p className="mb-10 max-w-none text-base  tracking-[-0.025em] text-[#eeeeee] sm:text-lg lg:mb-8 lg:text-[23px] ">
@@ -288,9 +290,9 @@ Validated prompts convert a concept to structured copy from a pre-approved knowl
               </p>
 
               {/* Metric */}
-              <h3 className="mb-3 text-[48px] font-medium leading-[1.1] tracking-[-0.045em] text-white sm:text-[52px] lg:text-[56px]">
+              <p className="mb-3 text-[48px] font-medium leading-[1.1] tracking-[-0.045em] text-white sm:text-[52px] lg:text-[56px]">
                 {metric.value}
-              </h3>
+              </p>
 
               {/* Description */}
               <p className="max-w-[280px] text-base leading-[1.65] text-[#898585] sm:text-lg">
@@ -313,11 +315,11 @@ Validated prompts convert a concept to structured copy from a pre-approved knowl
           {/*  */}
       <div className="relative mx-auto w-[90%] py-5 md:w-[80%]">
         {/* Section label */}
-        <div className="mb-6">
-          <span className="inline-flex rounded-full bg-[#292929] px-5 py-2.5 text-xs font-semibold tracking-[0.22em] text-white sm:text-sm">
-            CIPHER CAPABILITIES
-          </span>
-        </div>
+          <div className="mb-6">
+            <h2 className="inline-flex rounded-full bg-[#292929] px-5 py-2.5 text-xs font-semibold tracking-[0.22em] text-white sm:text-sm">
+              CIPHER CAPABILITIES
+            </h2>
+          </div>
 
         {/* Tabs */}
         <div
@@ -332,7 +334,7 @@ Validated prompts convert a concept to structured copy from a pre-approved knowl
               type="button"
               role="tab"
               aria-selected={activeIndex === index}
-              aria-controls="product-panel"
+              aria-controls={`product-panel-${index}`}
               onClick={() => setActiveIndex(index)}
               className={`min-h-10 whitespace-nowrap rounded-full border px-3 py-2.5 text-[13px] transition-colors duration-200 sm:px-5 sm:text-base lg:min-h-10 lg:flex-1 lg:border-transparent lg:px-5 ${
                 activeIndex === index
@@ -345,73 +347,135 @@ Validated prompts convert a concept to structured copy from a pre-approved knowl
           ))}
         </div>
 
-        {/* Main product card */}
-        <div
-          id="product-panel"
-          role="tabpanel"
-          aria-labelledby={`product-tab-${activeIndex}`}
-          className="rounded-[28px] border border-[#302d2d] bg-[#1b1b1b] p-5 sm:p-6 lg:rounded-[28px] lg:p-5"
-        >
-          {activeIndex === products.length - 1 ? (
-            <div className="relative min-w-0 lg:aspect-[2.6/1] lg:overflow-hidden lg:rounded-[18px] lg:bg-[#080909]">
-              <img
-                key={activeProduct.image}
-                src={activeProduct.image}
-                alt={`${activeProduct.name} capability`}
-                className="block aspect-[1.8] w-full rounded-[14px] object-cover object-center lg:absolute lg:inset-0 lg:h-full lg:rounded-none"
-                onError={(event) => {
-                  event.currentTarget.style.display = "none";
-                }}
-              />
-              <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-black via-black/75 to-transparent lg:block" />
-              <div className="relative z-10 pt-5 text-left lg:text-left lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-[48%] lg:max-w-[560px] lg:items-center lg:px-10 lg:py-8">
-                <div>
-                <div className="mb-4 flex flex-wrap  gap-2.5 lg:mb-6 lg:justify-start">
+          {/* Product panels */}
+          {products.map((product, productIndex) => {
+
+            const isActive = activeIndex === productIndex;
+            const isReview = productIndex === products.length - 1;
+
+            const demoHeading = (
+              <>
+                <div className="mb-3 flex flex-wrap items-center gap-2 text-xl font-medium text-[#ff3034] lg:text-[1.9vw]">
                   <CipherLogo />
-                  <span className="text-xl text-white sm:text-2xl lg:text-[clamp(20px,1.8vw,32px)]">
-                    {activeProduct.name}
-                  </span>
+                  <h3>{product.name}</h3>
                 </div>
-                <h2 className="mb-5 text-lg font-medium leading-[1.4] tracking-[-0.025em] sm:text-[28px] lg:text-[clamp(24px,2.2vw,40px)]">
-                  {activeProduct.title}
-                </h2>
-                  <Link
-                    href="/MLR-Catalyst"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#ff3034] px-5 py-1.5 text-sm font-semibold text-white shadow-[0_5px_24px_rgba(255,48,52,0.18)] transition hover:bg-[#e92228] sm:text-[17px]"
-                  >
-                    <PlayCircle size={30} />
-                    {activeProduct.button}
-                  </Link>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <CapabilityDemo key={activeProduct.name} product={activeProduct}>
-              <div className="mb-3 flex flex-wrap items-center gap-2 text-xl font-medium text-[#ff3034] lg:text-[1.9vw]">
-                <CipherLogo />
-                {activeProduct.name}
-              </div>
-              <h2 className="max-w-[22ch] text-lg leading-snug tracking-tight lg:text-[1.85vw]">
-                {activeProduct.title}
-              </h2>
-            </CapabilityDemo>
-          )}
 
-          {/* Three descriptions */}
-          <div className="grid grid-cols-1 gap-6 pt-6 lg:grid-cols-3 lg:gap-6 lg:px-2 lg:pb-8 lg:pt-7">
-            {activeProduct.descriptions.map((description, index) => (
-              <div key={`${activeProduct.name}-${index}`}>
-                <span className="mb-3 block text-[36px] sm:text-[44px] font-light leading-none tracking-[-0.04em] text-[#ff3034]">
-                  0{index + 1}
-                </span>
-
-                <p className="text-[15px] leading-[1.65] text-[#999595] sm:text-lg lg:text-[clamp(15px,1.15vw,20px)]">
-                  {renderDescription(description)}
+                <p className="max-w-[22ch] text-lg leading-snug tracking-tight lg:text-[1.85vw]">
+                  {product.title}
                 </p>
+              </>
+            );
+
+            return (
+
+              <div
+                key={product.name}
+                id={`product-panel-${productIndex}`}
+                role="tabpanel"
+                aria-labelledby={`product-tab-${productIndex}`}
+                hidden={!isActive}
+                className="rounded-[28px] border border-[#302d2d] bg-[#1b1b1b] p-5 sm:p-6 lg:rounded-[28px] lg:p-5"
+              >
+
+                {isReview ? (
+
+                  <div className="relative min-w-0 lg:aspect-[2.6/1] lg:overflow-hidden lg:rounded-[18px] lg:bg-[#080909]">
+
+                    {isActive && (
+                      <img
+                        key={product.image}
+                        src={product.image}
+                        alt={`${product.name} capability`}
+                        className="block aspect-[1.8] w-full rounded-[14px] object-cover object-center lg:absolute lg:inset-0 lg:h-full lg:rounded-none"
+                        onError={(event) => {
+                          event.currentTarget.style.display = "none";
+                        }}
+                      />
+                    )}
+
+                    <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-black via-black/75 to-transparent lg:block" />
+
+                    <div className="relative z-10 pt-5 text-left lg:text-left lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-[48%] lg:max-w-[560px] lg:items-center lg:px-10 lg:py-8">
+
+                      <div>
+
+                        <div className="mb-4 flex flex-wrap gap-2.5 lg:mb-6 lg:justify-start">
+
+                          <CipherLogo />
+
+                          <h3 className="text-xl text-white sm:text-2xl lg:text-[clamp(20px,1.8vw,32px)]">
+                            {product.name}
+                          </h3>
+
+                        </div>
+
+                        <p className="mb-5 text-lg font-medium leading-[1.4] tracking-[-0.025em] sm:text-[28px] lg:text-[clamp(24px,2.2vw,40px)]">
+                          {product.title}
+                        </p>
+
+                        <Link
+                          href="/MLR-Catalyst"
+                          className="inline-flex items-center gap-2 rounded-full bg-[#ff3034] px-5 py-1.5 text-sm font-semibold text-white shadow-[0_5px_24px_rgba(255,48,52,0.18)] transition hover:bg-[#e92228] sm:text-[17px]"
+                        >
+
+                          <PlayCircle size={30} />
+
+                          {product.button}
+
+                        </Link>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                ) : isActive ? (
+
+                  <CapabilityDemo
+                    key={product.name}
+                    product={product}
+                  >
+
+                    {demoHeading}
+
+                  </CapabilityDemo>
+
+                ) : (
+
+                  <div>
+                    {demoHeading}
+                  </div>
+
+                )}
+
+                {/* Capability descriptions */}
+
+                <div className="grid grid-cols-1 gap-6 pt-6 lg:grid-cols-3 lg:gap-6 lg:px-2 lg:pb-8 lg:pt-7">
+
+                  {product.descriptions.map((description, index) => (
+
+                    <div key={`${product.name}-${index}`}>
+
+                      <span className="mb-3 block text-[36px] sm:text-[44px] font-light leading-none tracking-[-0.04em] text-[#ff3034]">
+                        0{index + 1}
+                      </span>
+
+                      <p className="text-[15px] leading-[1.65] text-[#999595] sm:text-lg lg:text-[clamp(15px,1.15vw,20px)]">
+                        {renderDescription(description)}
+                      </p>
+
+                    </div>
+
+                  ))}
+
+                </div>
+
               </div>
-            ))}
-          </div>
-        </div>
+
+            );
+
+          })}
 
         {/* CTA */}
         <div className="mt-8 flex justify-center sm:mt-8">
