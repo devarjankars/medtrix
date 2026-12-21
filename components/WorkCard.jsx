@@ -2,7 +2,11 @@
 
 import { motion } from "framer-motion";
 
-export default function WorkCard({ project, onExplore }) {
+export default function WorkCard({
+  project,
+  onExplore,
+  isActive = true
+}) {
   return (
     <motion.div
       className="grid lg:grid-cols-2 gap-8 mb-20 items-center"
@@ -17,11 +21,13 @@ export default function WorkCard({ project, onExplore }) {
         whileHover={{ scale: 1.02 }}
         transition={{ duration: 0.4 }}
       >
-        <img
-          src={project.imgforfiltersection || project.image}
-          alt={project.title}
-          className="w-full h-full object-contain rounded-[22px]"
-        />
+        {isActive && (
+          <img
+            src={project.imgforfiltersection || project.image}
+            alt={project.title}
+            className="w-full h-full object-contain rounded-[22px]"
+          />
+        )}
       </motion.div>
 
       {/* RIGHT */}

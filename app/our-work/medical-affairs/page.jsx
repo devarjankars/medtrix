@@ -1,28 +1,51 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+
 import WorkCard from "@/components/WorkCard";
 import ProjectDetail from "@/components/ProjectDetail";
+import ProjectQueryReader from "@/components/geo/ProjectQueryReader";
+import JsonLd from "@/components/geo/JsonLd";
+
 import { projects } from "@/Data/project";
+import { medicalAffairsWork } from "@/Data/geo/ourWork";
+
+import {
+  generateCollectionSchema
+} from "@/lib/geo/collectionSchema";
 
 const CATEGORY = "MEDICAL AFFAIRS";
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 48 },
+  hidden: {
+    opacity: 0,
+    y: 48
+  },
+
   visible: (i) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.55, ease: "easeOut", delay: i * 0.1 },
+    transition: {
+      duration: 0.55,
+      ease: "easeOut",
+      delay: i * 0.1
+    },
   }),
-  exit: { opacity: 0, y: -24, transition: { duration: 0.25 } },
+
+  exit: {
+    opacity: 0,
+    y: -24,
+    transition: {
+      duration: 0.25
+    }
+  },
 };
 
-function PageInner() {
+function PageInner({ projectId }) {
+
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const projectId = searchParams.get("project");
 
   const filtered = projects.filter(
     (p) => p.category.toUpperCase() === CATEGORY
@@ -33,71 +56,133 @@ function PageInner() {
     : null;
 
   function openProject(project) {
-    router.push(`/our-work/medical-affairs?project=${project.id}&from=${encodeURIComponent("/our-work/medical-affairs")}`, { scroll: false });
+
+    router.push(
+      `/our-work/medical-affairs?project=${project.id}&from=${encodeURIComponent(
+        "/our-work/medical-affairs"
+      )}`,
+      { scroll: false }
+    );
+
   }
 
   function goBack() {
-    router.push("/our-work/medical-affairs", { scroll: false });
+
+    router.push(
+      "/our-work/medical-affairs",
+      { scroll: false }
+    );
+
   }
 
   if (selectedProject) {
+
     return (
+
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
+        transition={{
+          duration: 0.45,
+          ease: "easeOut"
+        }}
       >
-        <ProjectDetail project={selectedProject} onBack={goBack} />
+
+        <ProjectDetail
+          project={selectedProject}
+          onBack={goBack}
+        />
+
       </motion.div>
+
     );
   }
 
   return (
+
     <section className="w-[90%] md:w-[80%] mx-auto py-20">
+
+      <JsonLd
+        data={generateCollectionSchema(medicalAffairsWork)}
+      />
+
       {/* PAGE HEADING */}
+
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
+        transition={{
+          duration: 0.5,
+          ease: "easeOut"
+        }}
         className="mb-14"
       >
+
         <span className="text-xs uppercase tracking-[3px] text-red-500 font-semibold">
           Our Work
         </span>
+
         <h1 className="text-white text-4xl md:text-5xl font-medium mt-3 leading-tight">
           Medical Affairs
         </h1>
+
       </motion.div>
 
       {/* PROJECT CARDS */}
+
       <AnimatePresence mode="wait">
+
         <motion.div key={CATEGORY}>
+
           {filtered.map((project, i) => (
+
             <motion.div
               key={project.id}
+              data-work-project={project.id}
               custom={i}
               variants={cardVariants}
               initial="hidden"
               animate="visible"
               exit="exit"
             >
+
               <WorkCard
                 project={project}
                 onExplore={() => openProject(project)}
               />
+
             </motion.div>
+
           ))}
+
         </motion.div>
+
       </AnimatePresence>
+
     </section>
+
   );
 }
 
 export default function MedicalAffairsWorkPage() {
+
+  const [projectId, setProjectId] = useState(undefined);
+
   return (
-    <Suspense>
-      <PageInner />
-    </Suspense>
+
+    <>
+
+      <Suspense fallback={null}>
+
+        <ProjectQueryReader
+          onProjectChange={setProjectId}
+        />
+
+      </Suspense>
+
+      <PageInner projectId={projectId} />
+
+    </>
+
   );
 }
-

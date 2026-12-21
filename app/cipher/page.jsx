@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import DynamicHeader from "@/components/DynamicHeader";
 import AnimatedCta from "@/components/AnimatedCta";
+import { products } from "@/Data/geo/cipher";
 
 const stepIconPaths = {
   shield: ["M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z", "m9 12 2 2 4-4"],
@@ -52,62 +53,6 @@ const metrics = [
       prefix: "Up to",
     value: "50%",
     description: "Overall cost savings",
-  },
-];
-const products = [
-  {
-    name: "Storyboard",
-    title: "From source content to an editable first draft",
-    button: "Watch Cipher create a storyboard",
-    image: "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/cipherStoryboard.png",
-    descriptions: [
-      "Cipher helps transform briefs and validated source information into structured first-draft storyboards.",
-      "The CIPHER-Storyboard retrieves relevant information from the knowledge repository and uses generative AI to organize it within the required communication framework or template.",
-      "The resulting storyboard remains editable, allowing medical writers/editors to review, refine, and optimize the narrative while maintaining visibility to the supporting source information.",
-    ],
-  },
-  {
-    name: "Email",
-    title: "From approved storyboard to channel-ready email",
-    button: "Watch Cipher create an email",
-    image: "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/cipherEmail.png",
-    descriptions: [
-      "Cipher transforms approved storyboards into <b>channel-ready emails</b>, using brand-defined templates, reusable modules, and approved content to maintain consistency from narrative to final execution.",
-      "Built for pharma workflows, it can incorporate client- and brand-specific MLR requirements, generate downloadable <b>VSBs for MLR submission</b>, and produce HTML tested across commonly used channels, including <b>SFMC and Veeva</b>.",
-      "Reduces repetitive production effort, minimizes downstream corrections, and accelerates deployment.",
-    ],
-  },
-  {
-    name: "Banner",
-    title: "Scale campaign content across formats",
-    button: "Watch Cipher create a banner",
-    image: "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/cipherBanner.png",
-    descriptions: [
-      "Cipher transforms approved content and creative direction into <b>channel-ready digital banners</b> across multiple formats and dimensions.",
-      "Built for pharma advertising, it can optimize banners to <b>commonly used media specifications</b> and incorporate <b>ISI, fair balance, prescribing information links, legal disclaimers, and other mandatory regulatory elements</b>.",
-    ],
-  },
-  {
-    name: "Video",
-    title: "AI-enabled workflows across video development",
-    button: "Watch Cipher create a video",
-    image: "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/cipherVideo.png",
-    descriptions: [
-      "Cipher brings AI into the video development process—from early-stage concept and scripting through storyboarding and production support.",
-      "AI can assist with scripts, visual storyboards, voice, imagery, animation concepts, and other production elements, while medical, creative, and production specialists retain control over scientific accuracy, storytelling, brand alignment, and final execution. AI can assist with scripts, visual storyboards, voice, imagery, animation concepts, and other production elements, while medical, creative, and production specialists retain control over scientific accuracy, storytelling, brand alignment, and final execution.",
-      "This creates opportunities to develop video content faster and explore a broader range of creative approaches without removing expert oversight from the process.",
-    ],
-  },
-  {
-    name: "Review (MLR Catalyst)",
-    title: "Review intelligence built into the workflow",
-    button: "Watch Cipher simplify review",
-    image: "https://d218mh3sadleh5.cloudfront.net/Website/Internal/Medtrix_2026/Image/cipherReview.png",
-    descriptions: [
-      "Cipher Review brings review intelligence earlier into content development, helping reduce the time and repetitive effort involved in MLR/PRC review.",
-      "Grounded in a validated, <b>brand-specific knowledge bank,</b> it can validate claims and references, identify inconsistencies, and flag areas requiring expert attention. <b>MLR reviewer personas</b> and brand-specific requirements further help anticipate potential review considerations before formal submission.",
-      "By automating repetitive checks, Cipher enables reviewers to <b>focus on areas requiring expert judgment</b>, helping reduce avoidable review cycles.",
-    ],
   },
 ];
 
@@ -167,7 +112,6 @@ const steps = [
 
 export default function CipherPage() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeProduct = products[activeIndex];
 
   return (
     <main className="relative overflow-hidden bg-black text-white">
@@ -181,7 +125,10 @@ export default function CipherPage() {
         contentAfterParagraphs={
           <div className="flex flex-col gap-3">
             <p className="text-base font-bold leading-snug text-white lg:text-lg">
-              <span className="text-[#ff3034]">CIPHER</span> is an integrated multicomponent solution.
+              <span className="text-[#ff3034]">CIPHER</span> by MedTrix is an
+              AI-enabled pharmaceutical content creation platform with five integrated
+              modules for medical storyboarding, email development, banner production,
+              video creation and MLR review.
             </p>
             <p className="text-[16px] leading-[130%] text-[#d1d5db] lg:text-[19px]">
               Cipher builds on our years of expertise in pharma communications and reflects a pharma-specific application of AI expertise — and is already being used to deliver a variety of content in pilot and live client projects.
@@ -203,9 +150,9 @@ export default function CipherPage() {
       <div className="relative z-10 mx-auto w-[90%] py-5 md:w-[80%]">
         {/* Section heading */}
         <div className="mb-8  inline-flex rounded-full bg-[#292929] px-5 py-4">
-          <span className="text-xs font-semibold tracking-[0.25em] sm:text-sm">
-            CIPHER
-          </span>
+            <h2 className="text-xs font-semibold tracking-[0.25em] sm:text-sm">
+              CIPHER
+            </h2>
         </div>
 
         {/* Image and description */}
@@ -256,9 +203,9 @@ Validated prompts convert a concept to structured copy from a pre-approved knowl
       <div className="relative mx-auto w-[90%] py-5 md:w-[80%]">
         {/* Section label */}
         <div className="mb-6">
-          <span className="inline-flex rounded-full bg-[#292929] px-6 py-4 text-xs font-semibold tracking-[0.22em] text-white sm:text-sm">
-            MEASURABLE BUSINESS IMPACT
-          </span>
+            <h2 className="inline-flex rounded-full bg-[#292929] px-6 py-4 text-xs font-semibold tracking-[0.22em] text-white sm:text-sm">
+              MEASURABLE BUSINESS IMPACT
+            </h2>
         </div>
 
         {/* Introduction */}
@@ -284,9 +231,9 @@ Validated prompts convert a concept to structured copy from a pre-approved knowl
               </p>
 
               {/* Metric */}
-              <h3 className="mb-3 text-[48px] font-medium leading-[1.1] tracking-[-0.045em] text-white sm:text-[52px] lg:text-[56px]">
+              <p className="mb-3 text-[48px] font-medium leading-[1.1] tracking-[-0.045em] text-white sm:text-[52px] lg:text-[56px]">
                 {metric.value}
-              </h3>
+              </p>
 
               {/* Description */}
               <p className="max-w-[280px] text-base leading-[1.65] text-[#898585] sm:text-lg">
@@ -310,9 +257,9 @@ Validated prompts convert a concept to structured copy from a pre-approved knowl
       <div className="relative mx-auto w-[90%] py-5 md:w-[80%]">
         {/* Section label */}
         <div className="mb-6">
-          <span className="inline-flex rounded-full bg-[#292929] px-5 py-2.5 text-xs font-semibold tracking-[0.22em] text-white sm:text-sm">
-            CIPHER CAPABILITIES
-          </span>
+            <h2 className="inline-flex rounded-full bg-[#292929] px-5 py-2.5 text-xs font-semibold tracking-[0.22em] text-white sm:text-sm">
+              CIPHER CAPABILITIES
+            </h2>
         </div>
 
         {/* Tabs */}
@@ -328,7 +275,7 @@ Validated prompts convert a concept to structured copy from a pre-approved knowl
               type="button"
               role="tab"
               aria-selected={activeIndex === index}
-              aria-controls="product-panel"
+              aria-controls={`product-panel-${index}`}
               onClick={() => setActiveIndex(index)}
               className={`min-h-10 whitespace-nowrap rounded-full border px-3 py-2.5 text-[13px] transition-colors duration-200 sm:px-5 sm:text-base lg:min-h-10 lg:flex-1 lg:border-transparent lg:px-5 ${index === products.length - 1 ? "col-span-2 justify-self-start lg:justify-self-auto" : ""} ${
                 activeIndex === index
@@ -341,70 +288,117 @@ Validated prompts convert a concept to structured copy from a pre-approved knowl
           ))}
         </div>
 
-        {/* Main product card */}
-        <div
-          id="product-panel"
-          role="tabpanel"
-          aria-labelledby={`product-tab-${activeIndex}`}
-          className="rounded-[28px] border border-[#302d2d] bg-[#1b1b1b] p-5 sm:p-6 lg:rounded-[28px] lg:p-5"
-        >
-          {/* Hero image */}
-          <div className="relative min-w-0 lg:aspect-[2.6/1] lg:overflow-hidden lg:rounded-[18px] lg:bg-[#080909]">
-            <img
-              key={activeProduct.image}
-              src={activeProduct.image}
-              alt={`${activeProduct.name} capability`}
-              className="block aspect-[1.8] w-full rounded-[14px] object-cover object-center lg:absolute lg:inset-0 lg:h-full lg:rounded-none"
-              onError={(event) => {
-                event.currentTarget.style.display = "none";
-              }}
-            />
+        {/* Product panels */}
 
-            {/* Readability overlay */}
-            <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-black via-black/75 to-transparent lg:block" />
+          {products.map((product, productIndex) => {
 
-            {/* Hero content */}
-            <div className="relative z-10 pt-5 text-left lg:text-left lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-[48%] lg:max-w-[560px] lg:items-center lg:px-10 lg:py-8">
-              <div>
-              <div className="mb-4 flex flex-wrap  gap-2.5 lg:mb-6 lg:justify-start">
-                <CipherLogo />
-                <span className="text-xl text-white sm:text-2xl lg:text-[clamp(20px,1.8vw,32px)]">
-                  {activeProduct.name}
-                </span>
+            const isActive = activeIndex === productIndex;
+
+            return (
+
+              <div
+                key={product.name}
+                id={`product-panel-${productIndex}`}
+                role="tabpanel"
+                aria-labelledby={`product-tab-${productIndex}`}
+                hidden={!isActive}
+                className="rounded-[28px] border border-[#302d2d] bg-[#1b1b1b] p-5 sm:p-6 lg:rounded-[28px] lg:p-5"
+              >
+
+                {/* Hero image */}
+
+                <div className="relative min-w-0 lg:aspect-[2.6/1] lg:overflow-hidden lg:rounded-[18px] lg:bg-[#080909]">
+
+                  {isActive && (
+                    <img
+                      key={product.image}
+                      src={product.image}
+                      alt={`${product.name} capability`}
+                      className="block aspect-[1.8] w-full rounded-[14px] object-cover object-center lg:absolute lg:inset-0 lg:h-full lg:rounded-none"
+                      onError={(event) => {
+                        event.currentTarget.style.display = "none";
+                      }}
+                    />
+                  )}
+
+                  {/* Readability overlay */}
+
+                  <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-black via-black/75 to-transparent lg:block" />
+
+                  {/* Hero content */}
+
+                  <div className="relative z-10 pt-5 text-left lg:text-left lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-[48%] lg:max-w-[560px] lg:items-center lg:px-10 lg:py-8">
+
+                    <div>
+
+                      <div className="mb-4 flex flex-wrap gap-2.5 lg:mb-6 lg:justify-start">
+
+                        <CipherLogo />
+
+                        <h3 className="text-xl text-white sm:text-2xl lg:text-[clamp(20px,1.8vw,32px)]">
+                          {product.name}
+                        </h3>
+
+                      </div>
+
+                      <p className="mb-5 text-lg font-medium leading-[1.4] tracking-[-0.025em] sm:text-[28px] lg:text-[clamp(24px,2.2vw,40px)]">
+
+                        {product.title}
+
+                      </p>
+
+                      {productIndex === products.length - 1 && (
+
+                        <Link
+                          href="/MLR-Catalyst"
+                          className="inline-flex items-center gap-2 rounded-full bg-[#ff3034] px-5 py-1.5 text-sm font-semibold text-white shadow-[0_5px_24px_rgba(255,48,52,0.18)] transition hover:bg-[#e92228] sm:text-[17px]"
+                        >
+
+                          <PlayCircle size={30} />
+
+                          {product.button}
+
+                        </Link>
+
+                      )}
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+                {/* Capability descriptions */}
+
+                <div className="grid grid-cols-1 gap-6 pt-6 lg:grid-cols-3 lg:gap-6 lg:px-2 lg:pb-8 lg:pt-7">
+
+                  {product.descriptions.map((description, index) => (
+
+                    <div key={`${product.name}-${index}`}>
+
+                      <span className="mb-3 block text-[36px] sm:text-[44px] font-light leading-none tracking-[-0.04em] text-[#ff3034]">
+
+                        0{index + 1}
+
+                      </span>
+
+                      <p className="text-[15px] leading-[1.65] text-[#999595] sm:text-lg lg:text-[clamp(15px,1.15vw,20px)]">
+
+                        {renderDescription(description)}
+
+                      </p>
+
+                    </div>
+
+                  ))}
+
+                </div>
+
               </div>
 
-              <h2 className="mb-5 text-lg font-medium leading-[1.4] tracking-[-0.025em] sm:text-[28px] lg:text-[clamp(24px,2.2vw,40px)]">
-                {activeProduct.title}
-              </h2>
+            );
 
-              {activeIndex === products.length - 1 && (
-                <Link
-                  href="/MLR-Catalyst"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#ff3034] px-5 py-1.5 text-sm font-semibold text-white shadow-[0_5px_24px_rgba(255,48,52,0.18)] transition hover:bg-[#e92228] sm:text-[17px]"
-                >
-                  <PlayCircle size={30} />
-                  {activeProduct.button}
-                </Link>
-              )}
-              </div>
-            </div>
-          </div>
-
-          {/* Three descriptions */}
-          <div className="grid grid-cols-1 gap-6 pt-6 lg:grid-cols-3 lg:gap-6 lg:px-2 lg:pb-8 lg:pt-7">
-            {activeProduct.descriptions.map((description, index) => (
-              <div key={`${activeProduct.name}-${index}`}>
-                <span className="mb-3 block text-[36px] sm:text-[44px] font-light leading-none tracking-[-0.04em] text-[#ff3034]">
-                  0{index + 1}
-                </span>
-
-                <p className="text-[15px] leading-[1.65] text-[#999595] sm:text-lg lg:text-[clamp(15px,1.15vw,20px)]">
-                  {renderDescription(description)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+          })}
 
         {/* CTA */}
         <div className="mt-8 flex justify-center sm:mt-8">

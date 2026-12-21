@@ -65,7 +65,7 @@ export default function FeatureSection({
       >
         {/* Tag pill */}
         <motion.div variants={item} className="mb-8">
-          <div
+          <h2
             className="inline-flex px-6 py-3 rounded-full text-white tracking-[4px] text-sm font-bold uppercase border border-[#2A2525]"
             style={{
               background:
@@ -73,7 +73,7 @@ export default function FeatureSection({
             }}
           >
             {tagText}
-          </div>
+          </h2>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
@@ -98,9 +98,8 @@ export default function FeatureSection({
 
           {/* Text side */}
           <div
-            className={`flex flex-col gap-6 ${
-              isImageLeft ? "lg:order-2" : "lg:order-1"
-            }`}
+            className={`flex flex-col gap-6 ${isImageLeft ? "lg:order-2" : "lg:order-1"
+              }`}
           >
             {paragraphs.map((text, index) => (
               <motion.p
@@ -123,15 +122,14 @@ export default function FeatureSection({
                       whileHover={{ scale: 0.99 }}
                       whileTap={{ scale: 0.97 }}
                       transition={{ type: "spring", stiffness: 380, damping: 22 }}
-                      className={`relative inline-flex w-fit items-center gap-2 px-8 py-4 rounded-full text-white font-medium overflow-hidden cursor-pointer ${
-                        isPrimary ? "" : "bg-[#1c1616] border border-[#3a2f2f] hover:bg-[#282020] text-[#b3b3b3] hover:text-white"
-                      }`}
+                      className={`relative inline-flex w-fit items-center gap-2 px-8 py-4 rounded-full text-white font-medium overflow-hidden cursor-pointer ${isPrimary ? "" : "bg-[#1c1616] border border-[#3a2f2f] hover:bg-[#282020] text-[#b3b3b3] hover:text-white"
+                        }`}
                       style={
                         isPrimary
                           ? {
-                              background: "linear-gradient(135deg, #E1251B 0%, #ff4d42 100%)",
-                              boxShadow: "0 0 18px rgba(225,37,27,0.45)",
-                            }
+                            background: "linear-gradient(135deg, #E1251B 0%, #ff4d42 100%)",
+                            boxShadow: "0 0 18px rgba(225,37,27,0.45)",
+                          }
                           : {}
                       }
                     >

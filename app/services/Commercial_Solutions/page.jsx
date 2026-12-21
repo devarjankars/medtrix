@@ -3,12 +3,10 @@ import DynamicHeader from '@/components/DynamicHeader';
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 
 const strategyParagraphs = [
- 
-    "Large-scale, high-quality content production, customer engagement design, content intelligence and digital optimization, meetings and events support through a model that combines domain expertise, structured workflows, and AI-powered tools.",
-"Our proprietary AI Catalysts are integrated into our delivery ecosystem and, where appropriate, made available to our clients to enhance speed, consistency, and efficiency. Our model has helped clients achieve up to a 50% reduction in MLR approval time, significantly accelerating time to market."
+  "MedTrix delivers large-scale pharmaceutical content production and omnichannel engagement solutions, including Veeva content development, HCP websites, medical animations and interactive experiences. Our delivery model combines domain expertise, structured workflows and AI-powered tools to support customer engagement design, content intelligence, digital optimization, meetings and events.",
 
-]
-;
+  "Our proprietary AI Catalysts are integrated into our delivery ecosystem and, where appropriate, made available to our clients to enhance speed, consistency, and efficiency. Our model has helped clients achieve up to a 50% reduction in MLR approval time, significantly accelerating time to market."
+];
 
 export default function Commercial_Solutions() {
   return (
